@@ -212,42 +212,59 @@
       border-top: 1px solid var(--line);
     }
 
-    /* ── APPLICATIONS ── */
+    /* ── AREAS OF EXPLORATION ── */
+    .applies {
+      width: calc(100% - 20px);
+      max-width: 1080px;
+      margin: 0 auto clamp(28px, 5vw, 56px);
+      padding: clamp(18px, 2.2vw, 24px);
+      border: 1px solid var(--line);
+      border-radius: clamp(18px, 2.2vw, 24px);
+      scroll-margin-top: 72px;
+    }
+    .applies-intro {
+      display: grid;
+      gap: clamp(12px, 2.5vw, 27px);
+      margin-bottom: clamp(18px, 2.4vw, 26px);
+    }
+    .applies-label {
+      color: var(--muted);
+      font-size: clamp(0.75rem, 1.9vw, 1.25rem);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .applies-intro .section-title { margin-bottom: 0; }
+    .applies-desc {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.05vw, 1.375rem);
+      line-height: 1.65;
+    }
     .applies-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1px;
       background: var(--line);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
+      list-style: none;
     }
     .applies-card {
       background: var(--bg);
-      padding: 28px;
-      min-height: 200px;
+      padding: clamp(16px, 2.2vw, 24px);
     }
     .applies-kicker {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 14px;
+      color: #087e83;
+      font-size: clamp(0.875rem, 1.9vw, 1.25rem);
+      font-weight: 600;
+      margin-bottom: clamp(10px, 1.8vw, 20px);
     }
     .applies-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .applies-desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-weight: 300;
-      line-height: 1.7;
-      max-width: 44ch;
+      font-size: clamp(1.3rem, 3.4vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: clamp(10px, 1.9vw, 22px);
+      letter-spacing: -0.025em;
     }
 
     /* ── API SERIES ── */
@@ -432,49 +449,36 @@
     </div>
   </section>
 
-  <!-- APPLICATIONS -->
-  <section class="section" id="applies">
-    <div class="section-header">
-      <div>
-        <div class="section-label">Applications</div>
-        <div class="section-title">Where This Architecture Applies</div>
-        <div class="section-sub">Where AI reasons, policy decides, and nothing moves without a record.</div>
-      </div>
-    </div>
+  <!-- AREAS OF EXPLORATION -->
+  <section class="applies" id="applies" aria-labelledby="applies-heading">
+    <header class="applies-intro">
+      <p class="applies-label">Areas of Exploration</p>
+      <h2 class="section-title" id="applies-heading">From Intelligence to Application</h2>
+      <p class="applies-desc">Investigating how intelligence can be understood, engineered, governed and applied to extend human capability.</p>
+    </header>
 
-    <div class="applies-grid">
-      <div class="applies-card">
-        <div class="applies-kicker">01</div>
-        <div class="applies-title">Healthcare &amp; Life Sciences</div>
-        <div class="applies-desc">
-          Governed AI workflows in clinical, revenue cycle, and grants environments where compliance is non-negotiable.
-        </div>
-      </div>
-
-      <div class="applies-card">
-        <div class="applies-kicker">02</div>
-        <div class="applies-title">Financial Infrastructure &amp; Payments</div>
-        <div class="applies-desc">
-          Real-time authorization, spend control, and ERP-integrated decisioning before money moves.
-        </div>
-      </div>
-
-      <div class="applies-card">
-        <div class="applies-kicker">03</div>
-        <div class="applies-title">Public Sector &amp; Education</div>
-        <div class="applies-desc">
-          Policy-driven systems for grants, funding, and institutional operations under regulatory constraints.
-        </div>
-      </div>
-
-      <div class="applies-card">
-        <div class="applies-kicker">04</div>
-        <div class="applies-title">Enterprise Operations</div>
-        <div class="applies-desc">
-          AI-augmented workflows embedded inside systems of record without breaking control boundaries.
-        </div>
-      </div>
-    </div>
+    <ol class="applies-grid" role="list">
+      <li class="applies-card">
+        <p class="applies-kicker" aria-hidden="true">01</p>
+        <h3 class="applies-title">Intelligence &amp; Systems Engineering</h3>
+        <p class="applies-desc">The architecture, design and implementation of dependable intelligence-enabled systems.</p>
+      </li>
+      <li class="applies-card">
+        <p class="applies-kicker" aria-hidden="true">02</p>
+        <h3 class="applies-title">Knowledge &amp; Human Learning</h3>
+        <p class="applies-desc">The organization, acquisition and application of knowledge to extend human understanding and mastery.</p>
+      </li>
+      <li class="applies-card">
+        <p class="applies-kicker" aria-hidden="true">03</p>
+        <h3 class="applies-title">Governance &amp; Assurance</h3>
+        <p class="applies-desc">The principles, standards and mechanisms that make intelligent systems trustworthy, accountable and economically sustainable.</p>
+      </li>
+      <li class="applies-card">
+        <p class="applies-kicker" aria-hidden="true">04</p>
+        <h3 class="applies-title">Applied Research &amp; Innovation</h3>
+        <p class="applies-desc">Exploring emerging possibilities through experimentation, practical implementation and interdisciplinary inquiry.</p>
+      </li>
+    </ol>
   </section>
 
   <!-- WRITING -->
