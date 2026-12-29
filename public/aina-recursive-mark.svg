@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1024" height="1024" viewBox="0 0 100 100"
+     role="img" aria-labelledby="mark-title mark-description">
+  <title id="mark-title">AINA Labs Recursive Mark</title>
+  <desc id="mark-description">Two opposing carbon-black orbital arcs with rounded ends and terminal rings surround a deep teal center ring.</desc>
+
+  <g id="orbital-system" fill="none" stroke="#111111" stroke-width="7.5">
+    <g id="orbital-arcs" stroke-linecap="round">
+      <path id="upper-left-arc" d="M 56.5,12.5 A 38,38 0 0 0 17.8,70.2"/>
+      <path id="lower-right-arc" d="M 43.5,87.5 A 38,38 0 0 0 82.2,29.8"/>
+    </g>
+    <g id="terminal-rings">
+      <circle id="lower-left-terminal" cx="23.1" cy="76.9" r="8"/>
+      <circle id="upper-right-terminal" cx="76.9" cy="23.1" r="8"/>
+    </g>
+  </g>
+
+  <circle id="center-ring" cx="50" cy="50" r="11.5"
+          fill="none" stroke="#087E83" stroke-width="7.5"/>
+</svg>
