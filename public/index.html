@@ -352,12 +352,19 @@
     .about-strip {
       background: var(--text);
       color: var(--bg);
+      scroll-margin-top: 56px;
     }
     .about-strip .section {
       border-top: none;
       display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
     }
     .about-strip .section-label { color: rgba(255,255,255,0.45); }
+    .about-mark {
+      display: block;
+      width: clamp(64px, 7vw, 88px);
+      height: auto;
+      margin-bottom: 32px;
+    }
     .about-title {
       font-size: clamp(1.6rem, 3.5vw, 2.5rem);
       font-weight: 900; letter-spacing: -0.025em;
@@ -612,6 +619,7 @@
   <div class="about-strip" id="about">
     <div class="section">
       <div>
+        <img class="about-mark" src="aina-recursive-teal-dark.svg" alt="" width="1024" height="1024" />
         <div class="section-label">About</div>
         <div class="about-title">
           Bo Aina<br>
