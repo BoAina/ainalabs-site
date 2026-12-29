@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>When Spend Intelligence Meets ERP Intelligence — Aina Labs</title>
+  <title>When Spend Intelligence Meets ERP Intelligence | AINA Labs</title>
   <meta name="description" content="How financial context aware authorization could redefine pre-spend control. By Bo Aina." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,24 +11,23 @@
   <style>
     :root {
       --bg: #ffffff;
-      --panel: #f5f5f5;
-      --text: #1a1a1a;
-      --muted: #666666;
-      --accent: #0066cc;
-      --line: #e0e0e0;
+      --text: #0a0a0a;
+      --muted: #6b6b6b;
+      --line: #e5e5e5;
+      --teal: #087e83;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0;
       z-index: 100;
@@ -39,271 +38,239 @@
       height: 56px;
       display: flex; align-items: center; justify-content: space-between;
     }
-
     .nav-brand {
       display: flex; align-items: baseline; gap: 2px;
       text-decoration: none;
     }
-
     .nav-brand .heavy { font-weight: 900; font-size: 1.1rem; color: var(--text); letter-spacing: -0.02em; }
     .nav-brand .light  { font-weight: 300; font-size: 1.1rem; color: var(--text); letter-spacing: 0; }
     .nav-links { display: flex; gap: 28px; }
-
     .nav-links a {
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 400;
-      color: var(--muted);
-      letter-spacing: 0.01em;
+      text-decoration: none; font-size: 0.875rem; font-weight: 400;
+      color: var(--muted); letter-spacing: 0.01em;
       transition: color 0.15s;
     }
-
     .nav-links a:hover { color: var(--text); }
 
+    /* ── ESSAY HEADER ── */
     .wrap {
       max-width: 720px;
       margin: 0 auto;
-      padding: 96px 1.5rem 5rem;
+      padding: clamp(76px, 8vw, 96px) 40px clamp(36px, 5vw, 56px);
     }
-
-    .back {
-      display: inline-block;
-      color: var(--accent);
+    .text-link {
+      color: var(--teal);
+      font-size: 0.9rem;
+      font-weight: 600;
       text-decoration: none;
-      font-size: 0.875rem;
-      margin-bottom: 2.5rem;
-      letter-spacing: 0.01em;
     }
-
-    .back:hover { text-decoration: underline; }
-
-    .eyebrow {
+    .text-link:hover { text-decoration: underline; }
+    .essay-header {
+      margin: 24px 0 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .essay-eyebrow {
+      color: var(--teal);
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 10px;
     }
-
     h1 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-size: clamp(2rem, 5vw, 3rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin: 0 0 0.5rem;
-      color: var(--text);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+    .subtitle { color: var(--muted); font-size: 1.1rem; }
+    .byline { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+    /* ── ESSAY ── */
+    .essay-body { line-height: 1.8; }
+    .essay-body p { margin-bottom: 1.25rem; }
+    .essay-body .callout {
+      font-weight: 500;
+      margin: 1.75rem 0;
+      padding: 1rem 1.25rem;
+      background: #f1fafa;
+      border-left: 3px solid var(--teal);
+      border-radius: 0 8px 8px 0;
     }
 
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin: 0 0 0.75rem;
-      font-style: normal;
-      font-weight: 300;
-      line-height: 1.6;
-    }
-
-    .byline {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--line);
-      font-weight: 300;
-    }
-
-    h2 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 2.5rem 0 0.75rem;
-      color: var(--text);
-    }
-
-    p {
-      margin: 0 0 1.25rem;
-      color: var(--text);
-      font-weight: 300;
-    }
-
-    .callout {
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--accent);
-      margin: 2rem 0;
-      padding-left: 1.25rem;
-      border-left: 3px solid var(--accent);
-    }
-
-    pre {
-      background: var(--panel);
+    .architecture-diagram { max-width: 440px; margin: 2rem auto; }
+    .architecture-layers { display: grid; gap: 12px; list-style: none; }
+    .architecture-layers li {
+      position: relative;
+      padding: 10px 16px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      overflow-x: auto;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .architecture-layers li + li::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 1px;
+      height: 12px;
+      background: var(--line);
+    }
+    .architecture-layers .architecture-context {
+      border-color: var(--teal);
+      background: #f1fafa;
+    }
+    .architecture-context span {
+      display: block;
+      margin-top: 3px;
+      color: var(--teal);
       font-size: 0.875rem;
-      color: var(--muted);
-      margin: 1.5rem 0;
-      line-height: 1.6;
-    }
-
-    ul {
-      padding-left: 1.5rem;
-      margin: 0 0 1.25rem;
-    }
-
-    ul li {
-      margin-bottom: 0.5rem;
-      color: var(--text);
-      font-weight: 300;
     }
 
     .sources {
-      margin-top: 3rem;
-      padding-top: 2rem;
+      margin-top: 32px;
+      padding-top: 20px;
       border-top: 1px solid var(--line);
+      color: var(--muted);
       font-size: 0.875rem;
-      color: var(--muted);
+    }
+    .sources h2 { color: var(--text); font-size: 1.15rem; margin-bottom: 8px; }
+    .sources ul { padding-left: 1.25rem; }
+    .sources li + li { margin-top: 4px; }
+    .essay-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
     }
 
-    .sources h2 {
-      font-size: 0.875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-top: 0;
-    }
-
-    .sources ul {
-      padding-left: 1.25rem;
-    }
-
-    .sources ul li {
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-
-    .author-bio {
-      margin-top: 2.5rem;
-      padding: 1.5rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 300;
-    }
-
-    .author-bio a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .author-bio a:hover { text-decoration: underline; }
-
+    /* ── FOOTER ── */
     footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
       border-top: 1px solid var(--line);
-      font-size: 0.8rem;
-      color: var(--muted);
+      padding: 28px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px 24px;
+      max-width: 1100px; margin: 0 auto;
     }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
+    .footer-brand {
+      display: flex; align-items: baseline; gap: 2px;
+      margin-bottom: 4px;
     }
+    .footer-brand .heavy { font-weight: 900; font-size: 0.95rem; }
+    .footer-brand .light  { font-weight: 300; font-size: 0.95rem; }
+    footer p { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
 
     @media (max-width: 720px) {
-      nav { padding: 0 12px; }
-      .nav-brand .heavy,
-      .nav-brand .light { font-size: 0.95rem; }
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: 0.72rem; }
+      nav { padding: 0 clamp(10px, 4vw, 20px); }
+      .nav-links { gap: clamp(8px, 2.4vw, 18px); }
+      .nav-links a { font-size: 0.75rem; white-space: nowrap; }
+      .wrap { padding-inline: 20px; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <nav>
     <a class="nav-brand" href="/">
       <span class="heavy">aina</span><span class="light">labs</span>
     </a>
     <div class="nav-links">
-      <a href="/apiseries">API Series</a>
+      <a href="/#applies">Explore</a>
+      <a href="/#writing">Writing</a>
       <a href="/#projects">Projects</a>
       <a href="/#about">About</a>
-      <a href="https://github.com/BoAina" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </nav>
 
   <main class="wrap">
+    <a class="text-link" href="/#writing"><span aria-hidden="true">←</span> Back to Writing</a>
+    <article aria-labelledby="essay-title">
+      <header class="essay-header">
+        <p class="essay-eyebrow">Essay · Governance &amp; Assurance</p>
+        <h1 id="essay-title">When Spend Intelligence Meets ERP Intelligence</h1>
+        <p class="subtitle">How Financial Context Aware Authorization Could Redefine Pre-Spend Control</p>
+        <p class="byline"><a class="text-link" href="/#about">By Bo Aina</a> &nbsp;&middot;&nbsp; AINA Labs</p>
+      </header>
 
-    <a class="back" href="/">&larr; Back to Aina Labs</a>
+      <div class="essay-body">
+        <p>Every corporate card transaction passes through an authorization decision that takes less than two seconds. That decision is faster than it has ever been. It is also, in most cases, working with a fraction of the financial picture.</p>
 
-    <div class="eyebrow">Essay</div>
-    <h1>When Spend Intelligence Meets ERP Intelligence</h1>
-    <p class="subtitle">How Financial Context Aware Authorization Could Redefine Pre-Spend Control</p>
-    <p class="byline">By Bo Aina &nbsp;&middot;&nbsp; AINA Labs</p>
+        <p>The authorization layer knows the card limit, the merchant category, the velocity pattern, the policy rules attached to the card. What it typically does not know is what the business knows: what budget remains after commitments, what purchase orders are already in flight against that same cost center, what grant restrictions apply, what the true available balance looks like once encumbrances are counted. That information lives in the ERP. And for most of financial history, the ERP has spoken after the fact.</p>
 
-    <p>Every corporate card transaction passes through an authorization decision that takes less than two seconds. That decision is faster than it has ever been. It is also, in most cases, working with a fraction of the financial picture.</p>
+        <p>That is starting to change - and the change is coming from an unexpected direction.</p>
 
-    <p>The authorization layer knows the card limit, the merchant category, the velocity pattern, the policy rules attached to the card. What it typically does not know is what the business knows: what budget remains after commitments, what purchase orders are already in flight against that same cost center, what grant restrictions apply, what the true available balance looks like once encumbrances are counted. That information lives in the ERP. And for most of financial history, the ERP has spoken after the fact.</p>
+        <p class="callout">When authorization became programmable, the finance conversation changed permanently.</p>
 
-    <p>That is starting to change - and the change is coming from an unexpected direction.</p>
+        <p>Modern spend platforms built programmable authorization infrastructure on top of card networks. They could now evaluate spending context in real time, apply policy logic, and make decisions before a transaction completed. Emerging connections between payment networks and financial systems point in the same direction from the ERP side: the authorization layer and the system of record communicating at decision time, not just at reconciliation time.</p>
 
-    <p class="callout">When authorization became programmable, the finance conversation changed permanently.</p>
+        <p>The question that programmable authorization opens up is not just "was this expense allowed?" It is "should this transaction happen given everything the business knows right now?" That is a fundamentally more powerful place to operate. And it is also where the gap becomes visible.</p>
 
-    <p>Modern spend platforms built programmable authorization infrastructure on top of card networks. They could now evaluate spending context in real time, apply policy logic, and make decisions before a transaction completed. Emerging connections between payment networks and financial systems point in the same direction from the ERP side: the authorization layer and the system of record communicating at decision time, not just at reconciliation time.</p>
+        <p class="callout">A card limit and a true available balance are two different numbers.</p>
 
-    <p>The question that programmable authorization opens up is not just "was this expense allowed?" It is "should this transaction happen given everything the business knows right now?" That is a fundamentally more powerful place to operate. And it is also where the gap becomes visible.</p>
+        <p>A transaction can be clean at the card layer and still be wrong at the business layer. The merchant is approved. The employee is authorized. The card has room. But somewhere in the organization, dollars may have just been committed against that same department, project, grant, or initiative. The purchase order was approved this morning. The grant period closes at end of quarter. The ERP knows this. The authorization layer does not.</p>
 
-    <p class="callout">A card limit and a true available balance are two different numbers.</p>
+        <p>Enterprise budgetary control frameworks have described funds availability in exactly these terms for years: available budget after actuals, commitments, and encumbrances are accounted for. The concept is not new. What is new is the possibility of bringing that intelligence to bear at the authorization moment - before money moves, not after.</p>
 
-    <p>A transaction can be clean at the card layer and still be wrong at the business layer. The merchant is approved. The employee is authorized. The card has room. But somewhere in the organization, dollars may have just been committed against that same department, project, grant, or initiative. The purchase order was approved this morning. The grant period closes at end of quarter. The ERP knows this. The authorization layer does not.</p>
+        <p>The spend platform brings transaction intelligence: who is spending, where, how much, on what merchant, under what policy. The ERP brings financial intelligence: what budget remains, what commitments exist, what project and grant constraints apply. Each layer knows something the other does not. The opportunity is in the combination.</p>
 
-    <p>Enterprise budgetary control frameworks have described funds availability in exactly these terms for years: available budget after actuals, commitments, and encumbrances are accounted for. The concept is not new. What is new is the possibility of bringing that intelligence to bear at the authorization moment - before money moves, not after.</p>
+        <p>Integrations between enterprise financial systems and modern spend platforms already point toward this model: bi-directional sync, real-time visibility, and compliance checks that draw on both ERP governance rules and spend platform policy enforcement. Agent and workflow tooling extends this further by giving governed automation direct access to financial data and APIs. The architecture is already moving in this direction. The question is how far it goes.</p>
 
-    <p>The spend platform brings transaction intelligence: who is spending, where, how much, on what merchant, under what policy. The ERP brings financial intelligence: what budget remains, what commitments exist, what project and grant constraints apply. Each layer knows something the other does not. The opportunity is in the combination.</p>
+        <figure class="architecture-diagram" aria-label="Four layers of financial context-aware authorization">
+          <ol class="architecture-layers" role="list">
+            <li>Spend intelligence layer</li>
+            <li class="architecture-context">
+              Funds / context layer
+              <span>The missing piece</span>
+            </li>
+            <li>Authorization rails</li>
+            <li>ERP system of record</li>
+          </ol>
+        </figure>
 
-    <p>Integrations between enterprise financial systems and modern spend platforms already point toward this model: bi-directional sync, real-time visibility, and compliance checks that draw on both ERP governance rules and spend platform policy enforcement. Agent and workflow tooling extends this further by giving governed automation direct access to financial data and APIs. The architecture is already moving in this direction. The question is how far it goes.</p>
+        <p>In that model, the spend platform does not need to query the general ledger live on every swipe. The ERP does not need to become a card processor. The two intelligence layers contribute what they know to a shared authorization context: one side brings transaction intent and policy, the other brings budget reality and commitment state. The authorization decision gets smarter. The downstream reconciliation gets cleaner. Both outcomes matter.</p>
 
-    <pre>Spend intelligence layer
-        |
-Funds / context layer  (the missing piece)
-        |
-Authorization rails
-        |
-ERP system of record</pre>
+        <p>The engineering challenge is real and specific. Authorization decisions happen synchronously - the network expects a response in under two seconds or falls back to configured timeout behavior. ERP systems historically optimized for transactional integrity and auditability rather than sub-100ms authorization queries. Budget data is often updated in batch cycles, not in real time. Making financial context fresh enough and fast enough to participate in the authorization path is an integration problem, not a conceptual one. It is solvable - through intelligent caching, event-driven invalidation, and agreed thresholds for data freshness - but it requires both sides to treat the authorization moment as a first-class concern.</p>
 
-    <p>In that model, the spend platform does not need to query the general ledger live on every swipe. The ERP does not need to become a card processor. The two intelligence layers contribute what they know to a shared authorization context: one side brings transaction intent and policy, the other brings budget reality and commitment state. The authorization decision gets smarter. The downstream reconciliation gets cleaner. Both outcomes matter.</p>
+        <p class="callout">The financial system has always been smart after the fact. The opportunity now is to make it smart before.</p>
 
-    <p>The engineering challenge is real and specific. Authorization decisions happen synchronously - the network expects a response in under two seconds or falls back to configured timeout behavior. ERP systems historically optimized for transactional integrity and auditability rather than sub-100ms authorization queries. Budget data is often updated in batch cycles, not in real time. Making financial context fresh enough and fast enough to participate in the authorization path is an integration problem, not a conceptual one. It is solvable - through intelligent caching, event-driven invalidation, and agreed thresholds for data freshness - but it requires both sides to treat the authorization moment as a first-class concern.</p>
+        <p>Employees would get guidance at the moment of spend instead of correction after it. Managers would approve against real budget context instead of card limits. Finance would see fewer surprises and cleaner downstream accounting. The system of action and the system of record would finally be working from the same picture at the same time.</p>
 
-    <p class="callout">The financial system has always been smart after the fact. The opportunity now is to make it smart before.</p>
+        <p>That is what financial context aware authorization actually means. When spend intelligence meets ERP intelligence at the point of authorization, pre-spend control stops being a policy layer and starts being a financial reality check. That is a different kind of system - and a more robust one.</p>
+      </div>
 
-    <p>Employees would get guidance at the moment of spend instead of correction after it. Managers would approve against real budget context instead of card limits. Finance would see fewer surprises and cleaner downstream accounting. The system of action and the system of record would finally be working from the same picture at the same time.</p>
+      <div class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li>Stripe - Ramp customer story and Stripe Issuing architecture</li>
+          <li>Stripe Docs - Real-time authorization and timeout behavior</li>
+          <li>Enterprise ERP documentation - Budgetary control and funds availability frameworks</li>
+          <li>Enterprise AI documentation - Agent and workflow access to financial data and APIs</li>
+          <li>Payment network documentation - Corporate card authorization and ERP connectivity</li>
+        </ul>
+      </div>
 
-    <p>That is what financial context aware authorization actually means. When spend intelligence meets ERP intelligence at the point of authorization, pre-spend control stops being a policy layer and starts being a financial reality check. That is a different kind of system - and a more robust one.</p>
-
-    <div class="sources">
-      <h2>Sources</h2>
-      <ul>
-        <li>Stripe - Ramp customer story and Stripe Issuing architecture</li>
-        <li>Stripe Docs - Real-time authorization and timeout behavior</li>
-        <li>Enterprise ERP documentation - Budgetary control and funds availability frameworks</li>
-        <li>Enterprise AI documentation - Agent and workflow access to financial data and APIs</li>
-        <li>Payment network documentation - Corporate card authorization and ERP connectivity</li>
-      </ul>
-    </div>
-
-    <div class="author-bio">
-      Bo Aina is an enterprise systems practitioner exploring architecture, AI, infrastructure, and control. More at <a href="https://ainalabs.ai">ainalabs.ai</a> and <a href="https://github.com/BoAina">github.com/BoAina</a>.
-    </div>
-
-    <footer>
-      Bo Aina &nbsp;&middot;&nbsp; Enterprise financial systems, spend controls, and AI workflows &nbsp;&middot;&nbsp; <a href="https://github.com/BoAina">github.com/BoAina</a>
-    </footer>
-
+      <div class="essay-links">
+        <a class="text-link" href="https://github.com/BoAina/ai-spend-governance-control-plane" target="_blank" rel="noopener noreferrer">View the companion prototype <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/#writing"><span aria-hidden="true">←</span> Back to Writing</a>
+      </div>
+    </article>
   </main>
+
+  <footer id="footer">
+    <div>
+      <div class="footer-brand">
+        <span class="heavy">aina</span><span class="light">labs</span>
+      </div>
+      <p>Independent research and engineering by Bo Aina.</p>
+    </div>
+    <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
 </body>
 </html>
