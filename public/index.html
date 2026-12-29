@@ -101,8 +101,8 @@
       border-top: 1px solid var(--line);
     }
     .section-header {
-      display: flex; align-items: baseline; justify-content: space-between;
-      margin-bottom: 36px;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 12px 24px; margin-bottom: 24px;
     }
     .section-label {
       font-size: 0.72rem; font-weight: 600;
@@ -113,22 +113,10 @@
       font-size: 1.75rem; font-weight: 900;
       letter-spacing: -0.02em; margin-bottom: 4px;
     }
-    .section-sub {
-      font-size: 0.9rem; color: var(--muted); font-weight: 300;
-    }
-    .see-all {
-      font-size: 0.8rem; font-weight: 500; color: var(--muted);
-      text-decoration: none; letter-spacing: 0.02em;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 1px;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .see-all:hover { color: var(--text); border-color: var(--text); }
-
     /* ── WRITING ── */
     #writing, .writing-series { scroll-margin-top: 72px; }
     .writing-intro { margin-bottom: 24px; }
-    .writing-copy {
+    .writing-copy, .projects-intro {
       color: var(--muted);
       max-width: 70ch;
       line-height: 1.65;
@@ -138,7 +126,7 @@
       border-radius: 16px;
       padding: clamp(18px, 2.5vw, 28px);
     }
-    .writing-topic {
+    .writing-topic, .project-topic {
       color: #087e83;
       font-size: 0.75rem;
       font-weight: 600;
@@ -153,13 +141,13 @@
     }
     .writing-item-title a { color: inherit; text-decoration: none; }
     .writing-item-title a:hover { text-decoration: underline; }
-    .writing-link {
+    .writing-link, .project-link {
       color: #087e83;
       font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
     }
-    .writing-link:hover { text-decoration: underline; }
+    .writing-link:hover, .project-link:hover { text-decoration: underline; }
     .writing-feature {
       display: block;
       color: inherit;
@@ -238,34 +226,27 @@
     }
 
     /* ── PROJECTS ── */
-    .projects-list { display: flex; flex-direction: column; gap: 0; }
+    #projects { scroll-margin-top: 72px; }
+    .projects-list { border-top: 1px solid var(--line); }
     .project-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: clamp(16px, 2.2vw, 24px) 0;
       border-bottom: 1px solid var(--line);
-      text-decoration: none; color: inherit;
-      gap: 24px;
-      transition: background 0.12s;
     }
-    .project-row:first-child { border-top: 1px solid var(--line); }
-    .project-row:hover .project-name { text-decoration: underline; }
-    .project-meta { flex: 1; }
+    .project-meta { flex: 1 1 24rem; min-width: 0; }
     .project-name {
-      font-size: 0.975rem; font-weight: 600; margin-bottom: 3px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 6px;
     }
-    .project-desc {
-      font-size: 0.85rem; color: var(--muted); font-weight: 300;
-    }
-    .project-tag {
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
-      color: var(--muted);
-      border: 1px solid var(--line); padding: 8px 12px; border-radius: 8px;
-      white-space: normal; flex-shrink: 0;
-      line-height: 1.45; text-align: right; max-width: 320px;
-    }
-    .project-arrow {
-      font-size: 1rem; color: var(--muted); flex-shrink: 0;
-    }
+    .project-desc { color: var(--muted); line-height: 1.65; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
     /* ── ABOUT STRIP ── */
     .about-strip {
@@ -335,8 +316,6 @@
       .nav-links { gap: clamp(8px, 2.4vw, 18px); }
       .nav-links a { font-size: 0.75rem; white-space: nowrap; }
       .section { padding: 52px 20px; }
-      .project-row { align-items: flex-start; gap: 12px; }
-      .project-tag { text-align: left; max-width: 42%; }
       .applies-grid { grid-template-columns: 1fr; }
       .about-strip .section { grid-template-columns: 1fr; }
       footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
@@ -431,43 +410,47 @@
   </section>
 
   <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="section-header">
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <header class="section-header">
       <div>
-        <div class="section-label">Open Source</div>
-        <div class="section-title">Projects</div>
-        <div class="section-sub">Architecture experiments and governed automation prototypes.</div>
+        <p class="section-label">Projects</p>
+        <h2 class="section-title" id="projects-heading">Systems in Practice</h2>
+        <p class="projects-intro">Prototypes and tools for testing ideas in systems engineering, governance and human learning.</p>
       </div>
-      <a class="see-all" href="https://github.com/BoAina" target="_blank" rel="noopener noreferrer">All on GitHub →</a>
-    </div>
+      <a class="project-link" href="https://github.com/BoAina" target="_blank" rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
+    </header>
 
     <div class="projects-list">
-      <a class="project-row" href="https://github.com/BoAina/ai-spend-governance-control-plane" target="_blank" rel="noopener noreferrer">
+      <article class="project-row">
         <div class="project-meta">
-          <div class="project-name">AI Spend Governance Control Plane</div>
-          <div class="project-desc">AI reasons. Policy decides. Authorization executes. Ledger records. A deterministic control architecture for regulated finance.</div>
+          <p class="project-topic">Governance &amp; Assurance · Research prototype</p>
+          <h3 class="project-name">AI Spend Governance Control Plane</h3>
+          <p class="project-desc">Follows a spend request from AI assessment through policy checks, authorization and ledger recording.</p>
         </div>
-        <div class="project-tag">Deterministic Authorization · Policy Gating · Ledger Integrity</div>
-        <div class="project-arrow">↗</div>
-      </a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/BoAina/ai-spend-governance-control-plane" target="_blank" rel="noopener noreferrer" aria-label="View repository for AI Spend Governance Control Plane">View repository <span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="/essays/when-spend-intelligence-meets-erp-intelligence">Read companion essay <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
 
-      <a class="project-row" href="https://github.com/BoAina/deterministic-ai-control-plane" target="_blank" rel="noopener noreferrer">
+      <article class="project-row">
         <div class="project-meta">
-          <div class="project-name">Deterministic AI Control Plane</div>
-          <div class="project-desc">Governed LLM workflow prototype for regulated finance and healthcare contexts. Rules before reasoning.</div>
+          <p class="project-topic">Intelligence &amp; Systems Engineering · Working prototype</p>
+          <h3 class="project-name">Deterministic AI Control Plane</h3>
+          <p class="project-desc">A reusable policy gate for AI-proposed actions, demonstrated with grants expenditure.</p>
         </div>
-        <div class="project-tag">Governed LLM Workflows · Regulated Systems · Policy Enforcement</div>
-        <div class="project-arrow">↗</div>
-      </a>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/BoAina/deterministic-ai-control-plane" target="_blank" rel="noopener noreferrer" aria-label="View repository for Deterministic AI Control Plane">View repository <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-      <div class="project-row" style="cursor:default;">
+      <article class="project-row">
         <div class="project-meta">
-          <div class="project-name" style="color:#aaa;">SQL Sensei</div>
-          <div class="project-desc" style="color:#bbb;">Finance-domain SQL learning app. 11 phases, 43 lessons, built around ERP data models.</div>
+          <p class="project-topic">Knowledge &amp; Human Learning · In progress</p>
+          <h3 class="project-name">SQL Sensei</h3>
+          <p class="project-desc">Practice SQL through finance problems built around ERP data models.</p>
         </div>
-        <div class="project-tag" style="color:#ccc; border-color:#e8e8e8;">JSX · In Progress</div>
-        <div class="project-arrow" style="color:#ccc;">—</div>
-      </div>
+      </article>
     </div>
   </section>
 
