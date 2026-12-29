@@ -369,11 +369,15 @@
       font-weight: 900; letter-spacing: -0.025em;
       line-height: 1.1; margin-bottom: 20px;
     }
-    .about-title .light-word { font-weight: 300; display: block; }
+    .about-title .light-word {
+      display: block; margin-top: 6px;
+      font-size: clamp(1rem, 1.7vw, 1.25rem); font-weight: 300; line-height: 1.35;
+    }
     .about-body {
       font-size: 0.95rem; font-weight: 300;
       line-height: 1.75; color: rgba(255,255,255,0.75);
     }
+    .about-body p + p { margin-top: 1em; }
     .about-links { display: flex; flex-direction: column; gap: 16px; }
     .about-link {
       display: flex; align-items: center; justify-content: space-between;
@@ -638,16 +642,15 @@
         <div class="section-label">About</div>
         <div class="about-title">
           Bo Aina<br>
-          <span class="light-word">Enterprise Systems Practitioner</span>
+          <span class="light-word">Applied AI and Systems Architecture Practitioner</span>
         </div>
-        <p class="about-body" style="margin-top:0;">
-          Exploring architecture, AI, infrastructure, and control.
-          <br><br>
-          Building at the intersection of AI governance,
-          ERP integration, and programmable financial infrastructure.<br><br>
-          The API Series is a writing project exploring modern APIs as personas.
-          
-        </p>
+        <div class="about-body">
+          <p>Exploring the relationship between intelligence, knowledge, architecture and human capability.</p>
+          <p>Aina Labs is an independent research and engineering initiative concerned with how intelligence-enabled systems are conceived, designed, built and governed.</p>
+          <p>Through research, experimentation and practical implementation, I explore how emerging capabilities can be combined with enduring engineering principles to create useful, dependable and adaptable systems.</p>
+          <p>My interests span enterprise architecture, applied intelligence, knowledge systems, human learning and the evolving relationship between people and technology.</p>
+          <p>Aina Labs is a place to investigate ideas, build systems and share what is learned along the way.</p>
+        </div>
       </div>
       <div class="about-links">
         <a class="about-link" href="https://github.com/BoAina" target="_blank" rel="noopener noreferrer">
