@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AINA Labs | Enterprise Systems Architecture</title>
-  <meta name="description" content="AI, APIs, infrastructure, and governed workflows for the AI era." />
+  <title>AINA Labs | Intelligence. Systems. Architecture.</title>
+  <meta name="description" content="Exploring the interplay of intelligence, engineering, knowledge and human capability." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&display=swap" rel="stylesheet">
@@ -55,67 +55,44 @@
 
     /* ── HERO ── */
     .hero {
-      padding: 140px 40px 80px;
       max-width: 1100px; margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
+      padding: clamp(76px, 8vw, 100px) 10px clamp(28px, 5vw, 64px);
     }
-    .hero-left {}
+    .hero-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: clamp(18px, 3.5vw, 38px) clamp(12px, 4.8vw, 54px);
+      align-items: center;
+      padding: clamp(18px, 2.8vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: clamp(18px, 2.2vw, 24px);
+    }
     .hero-eyebrow {
-      font-size: 0.75rem; font-weight: 500;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 20px;
+      grid-column: 1 / -1;
+      font-size: clamp(0.7rem, 2vw, 1.25rem);
+      letter-spacing: 0.28em;
+      line-height: 1.2;
+      color: var(--muted);
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-size: clamp(1.6rem, 8.9vw, 6rem);
       font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      line-height: 1.08;
+      letter-spacing: -0.055em;
     }
-    .hero h1 .light-word {
-      font-weight: 300;
+    .hero h1 span { display: block; }
+    .hero h1 .light-word { font-weight: 300; }
+    .hero-mark {
       display: block;
+      width: min(90%, 250px);
+      height: auto;
+      justify-self: center;
     }
     .hero-sub {
-      font-size: 1.05rem; font-weight: 300;
-      color: var(--muted); line-height: 1.7;
-      max-width: 480px;
-      margin-bottom: 36px;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.875rem; font-weight: 600;
-      letter-spacing: 0.01em;
-      transition: all 0.15s;
-      border: 1.5px solid var(--text);
-      color: var(--text);
-    }
-    .btn.primary {
-      background: var(--text); color: var(--bg);
-    }
-    .btn.primary:hover { background: #333; border-color: #333; }
-    .btn.ghost:hover { background: var(--faint); }
-
-    /* ── WAVE SVG ── */
-    .hero-right {
-      display: flex; align-items: center; justify-content: center;
-    }
-    .wave-wrap {
-      width: 100%; max-width: 420px;
-    }
-    .logo-mark {
-      width: 80%;
-      max-width: 300px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
+      grid-column: 1 / -1;
+      font-size: clamp(1rem, 2.08vw, 1.375rem);
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     /* ── SECTION COMMON ── */
@@ -411,12 +388,12 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 720px) {
-      nav { padding: 0 20px; }
-      .hero { grid-template-columns: 1fr; padding: 110px 20px 60px; gap: 40px; }
-      .hero-right { display: none; }
+      nav { padding: 0 clamp(10px, 4vw, 20px); }
+      .nav-links { gap: clamp(8px, 2.4vw, 18px); }
+      .nav-links a { font-size: 0.75rem; white-space: nowrap; }
       .section { padding: 52px 20px; }
-      .project-row { align-items: flex-start; }
-      .project-tag { text-align: left; max-width: none; }
+      .project-row { align-items: flex-start; gap: 12px; }
+      .project-tag { text-align: left; max-width: 42%; }
       .applies-grid { grid-template-columns: 1fr; }
       .essay-feature { grid-template-columns: 1fr; padding: 24px; }
       .about-strip .section { grid-template-columns: 1fr; }
@@ -441,25 +418,17 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-left">
-      <div class="hero-eyebrow">AINA Labs</div>
+    <div class="hero-panel">
+      <div class="hero-eyebrow">AINALABS</div>
       <h1>
-        Enterprise Systems<br>
-        <span class="light-word">Architecture</span>
+        <span>Intelligence.</span>
+        <span>Systems.</span>
+        <span class="light-word">Architecture.</span>
       </h1>
+      <img class="hero-mark" src="aina-recursive-mark.svg" alt="AINA Labs recursive mark" width="1024" height="1024" />
       <p class="hero-sub">
-        AI, APIs, infrastructure, and governed workflows for the AI era.
+        Exploring the interplay of intelligence, engineering, knowledge and human capability.
       </p>
-      <br><br>
-      <div class="hero-actions">
-        <a class="btn primary" href="#series">Read the API Series</a>
-        <a class="btn ghost" href="https://github.com/BoAina" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="wave-wrap">
-        <img src="aina-recursive-mark.svg" alt="AINA Labs recursive mark" class="logo-mark" />
-      </div>
     </div>
   </section>
 
