@@ -3,32 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>A Day in the Life of an API — Aina Labs</title>
-  <meta name="description" content="The API Series explores how modern APIs behave under real-world conditions, one concept at a time, through a persona-driven lens." />
+  <title>A Day in the Life of an API | AINA Labs</title>
+  <meta name="description" content="Stories about the engineering decisions behind everyday APIs, told one concept at a time, in the API’s own voice." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --panel: #f5f5f5;
-      --text: #1a1a1a;
-      --muted: #666666;
-      --accent: #0066cc;
-      --line: #e0e0e0;
+      --text: #0a0a0a;
+      --muted: #6b6b6b;
+      --line: #e5e5e5;
+      --teal: #087e83;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0;
       z-index: 100;
@@ -39,235 +38,218 @@
       height: 56px;
       display: flex; align-items: center; justify-content: space-between;
     }
-
     .nav-brand {
       display: flex; align-items: baseline; gap: 2px;
       text-decoration: none;
     }
-
     .nav-brand .heavy { font-weight: 900; font-size: 1.1rem; color: var(--text); letter-spacing: -0.02em; }
     .nav-brand .light  { font-weight: 300; font-size: 1.1rem; color: var(--text); letter-spacing: 0; }
     .nav-links { display: flex; gap: 28px; }
-
     .nav-links a {
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 400;
-      color: var(--muted);
-      letter-spacing: 0.01em;
+      text-decoration: none; font-size: 0.875rem; font-weight: 400;
+      color: var(--muted); letter-spacing: 0.01em;
       transition: color 0.15s;
     }
-
     .nav-links a:hover { color: var(--text); }
 
+    /* ── SERIES ── */
     .wrap {
-      max-width: 920px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 96px 1.5rem 5rem;
+      padding: clamp(76px, 8vw, 96px) 40px clamp(36px, 5vw, 56px);
     }
-
-    .back {
-      display: inline-block;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.875rem;
-      margin-bottom: 2.5rem;
-      letter-spacing: 0.01em;
+    .series-hero, .featured-episode {
+      border: 1px solid var(--line);
+      padding: clamp(20px, 3.4vw, 36px);
     }
-
-    .back:hover { text-decoration: underline; }
-
-    .eyebrow {
+    .series-hero { border-radius: 24px; }
+    .series-eyebrow {
+      color: var(--teal);
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 10px;
     }
-
     h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(2rem, 5vw, 3.75rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin: 0 0 1rem;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
     }
-
-    .intro {
-      max-width: 760px;
-      font-size: 1.05rem;
+    .series-copy {
+      max-width: 66ch;
       color: var(--muted);
-      font-weight: 300;
-      line-height: 1.7;
-      margin: 0 0 1rem;
+      line-height: 1.65;
     }
-
-    .note {
-      font-size: 0.875rem;
-      color: var(--muted);
-      font-weight: 300;
-      margin: 0;
-    }
-
-    .series-byline {
-      margin-top: 1.25rem;
-      padding: 1rem 1.25rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+    .series-byline { margin-top: 12px; }
+    .text-link {
+      color: var(--teal);
       font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 300;
-      line-height: 1.7;
-      max-width: 760px;
-    }
-
-    .series-byline a {
-      color: var(--accent);
+      font-weight: 600;
       text-decoration: none;
     }
-
-    .series-byline a:hover { text-decoration: underline; }
-
-    .series-byline strong {
-      color: var(--text);
-      font-weight: 600;
+    .text-link:hover { text-decoration: underline; }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
     }
 
-    .toc {
-      margin-top: 3rem;
-      padding-top: 2rem;
+    /* ── START HERE ── */
+    .featured-episode {
+      display: block;
+      margin-top: 16px;
+      border-radius: 16px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .featured-episode:hover { border-color: var(--teal); }
+    .featured-episode .text-link { display: inline-block; margin-top: 16px; }
+    .featured-episode:hover .text-link { text-decoration: underline; }
+
+    /* ── A–Z EPISODE MAP ── */
+    .episode-map {
+      margin-top: clamp(28px, 5vw, 52px);
       border-top: 1px solid var(--line);
+      padding-top: clamp(20px, 3vw, 32px);
     }
-
-    .toc h2 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin: 0 0 0.4rem;
-    }
-
-    .toc-sub {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin: 0 0 1.5rem;
-    }
-
     .series-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 0.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+      gap: 8px;
+      margin-top: 20px;
+      list-style: none;
     }
-
     .series-item {
-      display: block;
-      font-size: 0.8rem;
-      padding: 0.4rem 0.6rem;
-      border-radius: 6px;
-      color: var(--muted);
-      background: rgba(255,255,255,0.03);
       border: 1px solid var(--line);
-      text-decoration: none;
-      transition: border-color 0.15s, color 0.15s;
-    }
-
-    .series-item.active {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: rgba(125, 211, 252, 0.06);
-    }
-
-    .series-item .letter {
-      font-weight: 700;
-      font-size: 0.75rem;
-      display: block;
-      margin-bottom: 0.1rem;
-    }
-
-    footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.8rem;
+      border-radius: 10px;
+      padding: 12px;
       color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.35;
     }
-
-    footer a {
-      color: var(--accent);
+    .letter {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .series-item-published {
+      padding: 0;
+      border-color: var(--teal);
+      background: #f1fafa;
+    }
+    .series-item-published a {
+      display: block;
+      height: 100%;
+      padding: 12px;
+      color: var(--teal);
+      font-weight: 600;
       text-decoration: none;
     }
+    .published-title { text-decoration: underline; text-underline-offset: 0.16em; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .footer-brand {
+      display: flex; align-items: baseline; gap: 2px;
+      margin-bottom: 4px;
+    }
+    .footer-brand .heavy { font-weight: 900; font-size: 0.95rem; }
+    .footer-brand .light  { font-weight: 300; font-size: 0.95rem; }
+    footer p { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
 
     @media (max-width: 720px) {
-      nav { padding: 0 12px; }
-      .nav-brand .heavy,
-      .nav-brand .light { font-size: 0.95rem; }
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: 0.72rem; }
+      nav { padding: 0 clamp(10px, 4vw, 20px); }
+      .nav-links { gap: clamp(8px, 2.4vw, 18px); }
+      .nav-links a { font-size: 0.75rem; white-space: nowrap; }
+      .wrap { padding-inline: 20px; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <nav>
     <a class="nav-brand" href="/">
       <span class="heavy">aina</span><span class="light">labs</span>
     </a>
     <div class="nav-links">
-      <a href="/apiseries">API Series</a>
+      <a href="/#applies">Explore</a>
+      <a href="/#writing">Writing</a>
       <a href="/#projects">Projects</a>
       <a href="/#about">About</a>
-      <a href="https://github.com/BoAina" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </nav>
 
   <main class="wrap">
-    <a class="back" href="/">&larr; Back to Aina Labs</a>
+    <header class="series-hero">
+      <p class="series-eyebrow">API Series · Intelligence &amp; Systems Engineering</p>
+      <h1>A Day in the Life of an API</h1>
+      <p class="series-copy">Stories about the engineering decisions behind everyday APIs, told one concept at a time, in the API’s own voice.</p>
+      <p class="series-byline"><a class="text-link" href="/#about">By Bo Aina</a></p>
+    </header>
 
-    <div class="eyebrow">API Series</div>
-    <h1>A Day in the Life of an API</h1>
-    <p class="intro">The API Series explores how modern APIs behave under real-world conditions, from authentication and rate limits to async execution and failure modes, one concept at a time, through a persona-driven lens.</p>
-    <p class="note">Read in order (A-Z), or jump to any concept.</p>
-    <div class="series-byline">
-      <strong>Bo Aina</strong> is an enterprise systems practitioner exploring architecture, AI, infrastructure, and control. More at <a href="https://ainalabs.ai/">ainalabs.ai</a> and <a href="https://github.com/BoAina">github.com/BoAina</a>.
-    </div>
+    <a class="featured-episode" href="/apiseries/i-invoke-async" aria-labelledby="featured-episode-title">
+      <p class="series-eyebrow">Start here · Published episode</p>
+      <h2 class="section-title" id="featured-episode-title">I is for Invoke Async</h2>
+      <p class="series-copy">Meet the API that hands you a job ID, lets you close the connection, and gives you a way to check what happens next.</p>
+      <span class="text-link">Read the episode <span aria-hidden="true">→</span></span>
+    </a>
 
-    <section class="toc" aria-labelledby="series-toc-title">
-      <h2 id="series-toc-title">A Day in the Life of an API</h2>
-      <p class="toc-sub">An A-Z exploration of how APIs actually behave</p>
-
-      <div class="series-grid">
-        <span class="series-item"><span class="letter">A</span>Auth Token</span>
-        <span class="series-item"><span class="letter">B</span>The Body</span>
-        <span class="series-item"><span class="letter">C</span>The Cache</span>
-        <span class="series-item"><span class="letter">D</span>The Dependency</span>
-        <span class="series-item"><span class="letter">E</span>The Endpoint</span>
-        <span class="series-item"><span class="letter">F</span>The Fallback</span>
-        <span class="series-item"><span class="letter">G</span>The Gateway</span>
-        <span class="series-item"><span class="letter">H</span>The Header</span>
-        <a class="series-item active" href="/apiseries/i-invoke-async"><span class="letter">I</span>Invoke Async</a>
-        <span class="series-item"><span class="letter">J</span>The Job ID</span>
-        <span class="series-item"><span class="letter">K</span>The API Key</span>
-        <span class="series-item"><span class="letter">L</span>The Load Balancer</span>
-        <span class="series-item"><span class="letter">M</span>The Middleware</span>
-        <span class="series-item"><span class="letter">N</span>The Null</span>
-        <span class="series-item"><span class="letter">O</span>OAuth</span>
-        <span class="series-item"><span class="letter">P</span>The Payload</span>
-        <span class="series-item"><span class="letter">Q</span>The Queue</span>
-        <span class="series-item"><span class="letter">R</span>The Rate Limiter</span>
-        <span class="series-item"><span class="letter">S</span>The Status Code</span>
-        <span class="series-item"><span class="letter">T</span>The Timeout</span>
-        <span class="series-item"><span class="letter">U</span>The URL</span>
-        <span class="series-item"><span class="letter">V</span>The Version</span>
-        <span class="series-item"><span class="letter">W</span>The Webhook</span>
-        <span class="series-item"><span class="letter">X</span>The X-Header</span>
-        <span class="series-item"><span class="letter">Y</span>The YAML</span>
-        <span class="series-item"><span class="letter">Z</span>Zero Trust</span>
-      </div>
+    <section class="episode-map" aria-labelledby="series-toc-title">
+      <h2 class="section-title" id="series-toc-title">A–Z episode map</h2>
+      <p class="series-copy">Follow a link to read a published episode. The other entries are planned topics.</p>
+      <ol class="series-grid" role="list">
+        <li class="series-item"><span class="letter">A</span>Auth Token</li>
+        <li class="series-item"><span class="letter">B</span>The Body</li>
+        <li class="series-item"><span class="letter">C</span>The Cache</li>
+        <li class="series-item"><span class="letter">D</span>The Dependency</li>
+        <li class="series-item"><span class="letter">E</span>The Endpoint</li>
+        <li class="series-item"><span class="letter">F</span>The Fallback</li>
+        <li class="series-item"><span class="letter">G</span>The Gateway</li>
+        <li class="series-item"><span class="letter">H</span>The Header</li>
+        <li class="series-item series-item-published">
+          <a href="/apiseries/i-invoke-async"><span class="letter">I</span><span class="published-title">Invoke Async</span></a>
+        </li>
+        <li class="series-item"><span class="letter">J</span>The Job ID</li>
+        <li class="series-item"><span class="letter">K</span>The API Key</li>
+        <li class="series-item"><span class="letter">L</span>The Load Balancer</li>
+        <li class="series-item"><span class="letter">M</span>The Middleware</li>
+        <li class="series-item"><span class="letter">N</span>The Null</li>
+        <li class="series-item"><span class="letter">O</span>OAuth</li>
+        <li class="series-item"><span class="letter">P</span>The Payload</li>
+        <li class="series-item"><span class="letter">Q</span>The Queue</li>
+        <li class="series-item"><span class="letter">R</span>The Rate Limiter</li>
+        <li class="series-item"><span class="letter">S</span>The Status Code</li>
+        <li class="series-item"><span class="letter">T</span>The Timeout</li>
+        <li class="series-item"><span class="letter">U</span>The URL</li>
+        <li class="series-item"><span class="letter">V</span>The Version</li>
+        <li class="series-item"><span class="letter">W</span>The Webhook</li>
+        <li class="series-item"><span class="letter">X</span>The X-Header</li>
+        <li class="series-item"><span class="letter">Y</span>The YAML</li>
+        <li class="series-item"><span class="letter">Z</span>Zero Trust</li>
+      </ol>
     </section>
-
-    <footer>
-      <a href="/">Aina Labs</a> &nbsp;&middot;&nbsp; Bo Aina &nbsp;&middot;&nbsp; Enterprise financial systems, spend controls, and AI workflows &nbsp;&middot;&nbsp; <a href="https://github.com/BoAina">github.com/BoAina</a>
-    </footer>
   </main>
+
+  <footer id="footer">
+    <div>
+      <div class="footer-brand">
+        <span class="heavy">aina</span><span class="light">labs</span>
+      </div>
+      <p>Independent research and engineering by Bo Aina.</p>
+    </div>
+    <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+
 </body>
 </html>
