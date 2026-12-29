@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 92 92">
+  <title>AINA Labs Recursive Mark</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .orbit { stroke: #fff; }
+      .center-ring { stroke: #39bdbd; }
+    }
+  </style>
+  <g fill="none" stroke-width="7.5">
+    <g class="orbit" stroke="#111111" stroke-linecap="round">
+      <path d="M 56.5,12.5 A 38,38 0 0 0 17.8,70.2"/>
+      <path d="M 43.5,87.5 A 38,38 0 0 0 82.2,29.8"/>
+      <circle cx="23.1" cy="76.9" r="8"/>
+      <circle cx="76.9" cy="23.1" r="8"/>
+    </g>
+    <circle class="center-ring" cx="50" cy="50" r="11.5" stroke="#087e83"/>
+  </g>
+</svg>
